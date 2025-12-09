@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produk - Kopi Nusantara</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Kopi Nusantara</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h2>Produk Unggulan Kami</h2>
+        <p>Berikut daftar produk kopi Nusantara yang kami sediakan:</p>
+        <table border="1" cellspacing="0" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Ukuran</th>
+                    <th>Harga</th>
+                    <th>Jenis Kopi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Kopi Arabika Gayo</td>
+                    <td>250g</td>
+                    <td>Rp 45.000</td>
+                    <td rowspan="2" style="vertical-align: top;">Arabika</td>
+                </tr>
+                <tr>
+                    <td>Kopi Arabika Petungkriyono</td>
+                    <td> 300g</td>
+                    <td>Rp 48.500</td>
+                </tr>
+                <tr>
+                    <td>Kopi Robusta Batang</td>
+                    <td>250g</td>
+                    <td>Rp 46.000</td>
+                    <td rowspan="3" style="vertical-align: top;">Robusta</td>
+                </tr>
+                <tr>
+                    <td>Kopi Robusta Temanggung</td>
+                    <td>250g</td>
+                    <td>Rp 38.000</td>
+                </tr>
+                <tr>
+                    <td>Kopi Robusta Linggoasri</td>
+                    <td>225g</td>
+                    <td>Rp 35.000</td>
+                </tr>
+                <tr>
+                    <td>Kopi Liberika Riau</td>
+                    <td>250g</td>
+                    <td>Rp 42.000</td>
+                    <td rowspan="1" style="vertical-align: top;">Liberika</td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align: center ; background-color: none;"> Semua harga sudah termasuk PPN
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <h3>Profil Produk</h3>
+        <div class="card"> <img src="images/coffe.jpg" alt="Kemasan Kopi Arabika" width="300" />
+            <p>Kopi ini beras al dari dataran tinggi Gayo, memiliki cita rasa asam segar dan aroma khas.</p>
+            <h3>Rating Produk: <span id="hasil-rating"></span></h3>
+            <script>
+                let rating = 4;
+
+                if (rating >= 4.5) {
+                    document.getElementById("hasil-rating").textContent = "★★★★★ Sangat Disarankan";
+                } else if (rating >= 3) {
+                    document.getElementById("hasil-rating").textContent = "★★★ Rekomendasi Biasa";
+                } else {
+                    ocument.getElementById("hasil-rating").textContent = "★ Tidak Direkomendasikan";
+                }
+            </script>
+        </div>
+
+        <h3>Form Pemesanan</h3>
+        <form onsubmit="return cekForm()">
+            <input type="text" id="namaProduk" placeholder="Nama Produk"><br>
+            <input type="number" id="jumlah" placeholder="Jumlah"><br>
+            <button type="submit">Pesan</button>
+        </form>
+
+        <script>
+            function cekForm() {
+                // Ambil nilai dari input
+                let nama = document.getElementById("namaProduk").value;
+                let jumlah = document.getElementById("jumlah").value;
+
+                // Validasi 1: Kolom tidak boleh kosong
+                if (nama === "" || jumlah === "") {
+                    alert("Semua kolom wajib diisi.");
+                    return false;
+                }
+
+                // Konversi jumlah ke number untuk perbandingan
+                let jumlahAngka = parseInt(jumlah, 10);
+
+                // Validasi 2: Jumlah harus lebih dari 0
+                if (jumlahAngka <= 0) {
+                    alert("Jumlah harus lebih dari 0");
+                    return false;
+                }
+
+                // Jika semua validasi lolos
+                alert("Pemesanan berhasil dikirim!");
+                return true;
+            }
+        </script>
+
+        <h3>Dengarkan Cerita Kami</h3>
+        <div class="card">
+            <video width="320" height="240" controls>
+                <source src="videos/Iklan coffe.mp4" type="video/mp4">
+                Browser Anda tidak mendukung video.
+            </video>
+        </div>
+
+    </main>
+
+    <h3>Daftar Wishlist Produk</h3>
+    <form>
+        <input type="text" id="produkInput" placeholder="Nama produk..." />
+        <p> Preview: <span id="previewProduk"></span></p>
+        <button id="tambahBtn">Tambah daftarProduk</button>
+    </form>
+
+    <ul id="daftarProduk"></ul>
+
+    <hr />
+
+    <label for="temaSelect"> Pilih Tema Warna: </label>
+    <select id="temaSelect">
+        <option value="white">Putih</option>
+        <option value="Pink">Merah muda</option>
+        <option value="lightyellow">Kuning Muda</option>
+    </select>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const produkInput = document.getElementById("produkInput");
+            const tambahBtn = document.getElementById("tambahBtn");
+            const daftarProduk = document.getElementById("daftarProduk");
+            const previewProduk = document.getElementById("previewProduk");
+            const temaSelect = document.getElementById("temaSelect");
+
+            // Event 1: Tambah Produk ke daftar (click)
+            tambahBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                const namaProduk = produkInput.value.trim();
+                if (namaProduk !== "") {
+                    const li = document.createElement("li");
+                    li.textContent = namaProduk;
+
+                    // Tambahkan Event Hover (mouseover & mouseout)
+                    li.addEventListener("mouseover", () => {
+                        li.style.backgroundColor = "#e0e0e0";
+                    });
+                    li.addEventListener("mouseout", () => {
+                        li.style.backgroundColor = "";
+                    });
+
+                    // Tambahkan Event Hapus (dblclick)
+                    li.addEventListener("dblclick", () => {
+                        if (confirm("Yakin ingin menghapus produk ini?")) {
+                            li.remove();
+                        }
+                    });
+
+                    daftarProduk.appendChild(li);
+                    produkInput.value = "";
+                    previewProduk.textContent = "";
+                }
+            });
+
+            // Event 2: Preview input secara langsung (keyup)
+            produkInput.addEventListener("keyup", function () {
+                previewProduk.textContent = produkInput.value;
+            });
+
+            // Event 3: Ubah tema background (change)
+            temaSelect.addEventListener("change", function () {
+                document.body.style.backgroundColor = temaSelect.value;
+            });
+        });
+
+    </script>
+
+    <footer>
+        <p>&copy; 2025 Kopi Nusantara</p>
+    </footer>
+</body>
+
+</html>
